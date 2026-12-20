@@ -2,6 +2,10 @@
 #include <cstring>
 #include <sys/stat.h>
 #include <errno.h>
+#ifdef _WIN32
+#include <direct.h>
+#define mkdir(p, m) _mkdir(p)
+#endif
 
 ZipExtractor::ZipExtractor(std::string const& path) {
     int err = 0;
